@@ -4,7 +4,8 @@
 !/.gitignore
 !/RECIPE.md
 !/settings.json
-!/keys.json
+!/keys.linux.json
+!/keys.macos.json
 !/layouts/
 /layouts/*
 !/layouts/work.json

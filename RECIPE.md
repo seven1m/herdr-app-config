@@ -19,7 +19,7 @@ Herdr's default layout with a personal dashboard added: a toggleable right colum
 
 Work uses Herdr's shipped lists for space and agent navigation. Pane headers use the shipped `pane` mod.
 
-- `cmd-alt-b` toggles the dashboard column and `cmd-b` toggles the sidebar. The rest of `keys.json` is macOS-style tab, pane and space bindings.
+- The macOS keymap uses `cmd-alt-b` for the dashboard column and `cmd-b` for the sidebar. The Linux keymap uses `ctrl-shift-alt-b` and `ctrl-shift-b`.
 - **Calendar:** folds to its header. The settings icon picks calendars; by default all show except holidays and birthdays.
 - **Mail:** a row opens the thread in Gmail. Its buttons mark read, archive or delete. Folds to its header. Refreshes every 2 minutes.
 - **Linear:** lists your open issues with search, plus unread inbox notifications. A row opens the issue. Clicking its status picks a new one from the team's workflow states. `Space` opens the issue's Herdr space, or asks whether to start a new one with a terminal, `claude` or a command from `HERDR_LINEAR_AGENTS`. `+` opens the new-issue dialog. Refreshes every minute.
@@ -55,7 +55,7 @@ Work uses Herdr's shipped lists for space and agent navigation. Pane headers use
 - **Linear:** needs `~/.config/herdr-app/linear.json` with `{ "apiKey": "lin_api_…" }`, or `$LINEAR_API_KEY`. The file's optional `repos` key maps team keys to folders. Never commit this file. The new-issue dialog expects an `Investment Category` label group.
 - **My PRs:** needs `gh auth login`. The AI summary uses `apiKey` from `~/.config/herdr-app/my-prs.json`, else `$ANTHROPIC_API_KEY`, else the `ant` CLI login (`antProfile` in that file picks the profile). Its prompt is `mods/my-prs/summary-prompt.md`, overridden by `~/.config/herdr-app/my-prs-prompt.md`.
 - **macOS only:** `mac-calendar`, `now-playing` and the Gmail mod's link opening.
-- **`keys.json`:** merge it into your own, and ask before replacing keys already in use.
+- **Keymaps** are in `keys.macos.json` and `keys.linux.json`. The parent dotfiles repo's `setup.sh` links the appropriate file as `keys.json`. For a standalone checkout, link your OS's file as `keys.json` or merge it into your own keymap.
 - **Install by checking this repo out as `~/.config/herdr-app` itself,** not as symlinks into it: Herdr (seen on 0.1.12) draws no `svg()` image whose path goes through a symlink. With an existing Herdr home, run `git init`, `git remote add origin <url>`, `git fetch` and `git checkout -f main` inside it (this overwrites your `settings.json`, `keys.json` and `layouts/work.json`, so back them up first). The `.gitignore` is an allowlist, so Herdr's own files and secrets in that folder stay untracked; add a new mod's folder to it.
 
 ## Done when
