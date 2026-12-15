@@ -124,14 +124,12 @@ export default class MyPrs extends View {
     const linked = new Set(keys);
     const rows = [
       ...(this.error ? [div().p(8).text_size(12).text_color(t.ansi1).child(this.error)] : []),
-      ...this.section("review", "Review requested", this.review, "Nothing waiting on you", t, true, linked),
       ...this.section("mine", "Mine", this.mine, "No open PRs", t, false, linked),
     ];
     const isLinked = (pr) => linked.has(`${pr.repo.toLowerCase()}#${pr.number}`);
     const top = this.error ? 1 : 0;
-    const inReview = this.review.findIndex(isLinked), inMine = this.mine.findIndex(isLinked);
-    const index = inReview >= 0 ? top + 1 + inReview
-      : inMine >= 0 ? top + 1 + Math.max(this.review.length, 1) + 1 + inMine : -1;
+    const inMine = this.mine.findIndex(isLinked);
+    const index = inMine >= 0 ? top + 1 + inMine : -1;
     const target = index >= 0 ? `${JSON.stringify(keys)} ${index}` : null;
     if (target && target !== this.revealed) this.scroll.scroll_to_item(index);
     this.revealed = target;
