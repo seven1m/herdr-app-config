@@ -156,7 +156,10 @@ export function byState(issues) {
 
 // Inbox notifications (newest first). The API returns each one separately; the panel groups them
 // by what they're about, like Linear's own inbox.
-export const NOTIFICATIONS_QUERY = `query Inbox { notifications(first: 100) {
+// Only mentions, comments and assignments, matching the Inbox filter in Linear itself.
+export const NOTIFICATIONS_QUERY = `query Inbox { notifications(first: 100, filter: { or: [
+  { type: { endsWith: "Mention" } }, { type: { endsWith: "NewComment" } }, { type: { eq: "issueAssignedToYou" } }
+] }) {
   nodes { id type readAt archivedAt snoozedUntilAt createdAt title subtitle url inboxUrl }
 } }`;
 
